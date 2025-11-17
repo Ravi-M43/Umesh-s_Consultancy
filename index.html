@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sai Umesh - Umes's Clinic | Premium RMP Healthcare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #34a853;
+            --accent-color: #fbbc05;
+            --light-color: #f8f9fa;
+            --dark-color: #202124;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --glass-highlight: rgba(255, 255, 255, 0.2);
+        }
+        body {
+            background: linear-gradient(135deg, #1a73e8, #34a853);
+            background-attachment: fixed;
+            color: var(--light-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        /* Sparkle Animation */
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            animation: sparkle 3s infinite;
+            z-index: 1;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 25px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+            transition: 0.5s;
+        }
+        .glass-card:hover::before { left: 100%; }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px 0 rgba(31, 38, 135, 0.6);
+        }
+        .navbar {
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.2) !important;
+            padding: 10px 0;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+        .nav-link {
+            color: var(--light-color) !important;
+            font-weight: 600;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 15px !important;
+            border-radius: 50px;
+        }
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: var(--accent-color);
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 70%;
+            left: 15%;
+        }
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1932&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.4);
+            line-height: 1.1;
+            background: linear-gradient(to right, #fff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        .btn-primary {
+            background: linear-gradient(to right, var(--accent-color), #fdd663);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 35px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(251, 188, 5, 0.3);
+            position: relative;
+            overflow: hidden;
+            color: #333;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(251, 188, 5, 0.5);
+            color: #333;
+        }
+        .btn-secondary {
+            background: linear-gradient(to right, #1a73e8, #34a853);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(26, 115, 232, 0.3);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(26, 115, 232, 0.5);
+        }
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--accent-color);
+            border-radius: 3px;
+            box-shadow: 0 2px 10px rgba(251, 188, 5, 0.5);
+        }
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--accent-color);
+            text-shadow: 0 2px 10px rgba(251, 188, 5, 0.4);
+        }
+        .contact-info {
+            margin-bottom: 30px;
+        }
+        .contact-icon {
+            font-size: 1.8rem;
+            margin-right: 20px;
+            color: var(--accent-color);
+            text-shadow: 0 2px 5px rgba(251, 188, 5, 0.3);
+        }
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+        }
+        footer {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            padding: 40px 0 20px;
+            margin-top: 80px;
+        }
+        .footer-brand {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        .social-icons a {
+            color: var(--light-color);
+            font-size: 1.8rem;
+            margin: 0 12px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .social-icons a:hover {
+            color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.4);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .doctor-photo {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: transform 0.5s ease;
+        }
+        .doctor-photo:hover { transform: scale(1.05); }
+        .rating-stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .review-card { height: 100%; }
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            color: var(--light-color);
+        }
+        .modal-header { border-bottom: 1px solid var(--glass-border); }
+        .modal-footer { border-top: 1px solid var(--glass-border); }
+        .btn-close { filter: invert(1); }
+        
+        /* Brand Logo Styles */
+        .brand-logo {
+            height: 80px;
+            margin-right: 15px;
+            filter: brightness(0) invert(1);
+            transition: all 0.3s ease;
+        }
+        .brand-logo:hover {
+            transform: scale(1.05);
+            filter: brightness(0) invert(0.8);
+        }
+        .hero-logo {
+            height: 120px;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1);
+        }
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 15px;
+            filter: brightness(0) invert(1);
+        }
+        
+        @media (max-width: 992px) {
+            .hero-title { font-size: 3.5rem; }
+            .hero-subtitle { font-size: 1.5rem; }
+            .section-title { font-size: 2.5rem; }
+            .footer-brand { font-size: 1.8rem; }
+            .brand-logo { height: 60px; }
+            .hero-logo { height: 100px; }
+        }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .section-title { font-size: 2.2rem; }
+            .navbar-brand { font-size: 1.5rem; }
+            .brand-logo { height: 50px; }
+            .hero-logo { height: 80px; }
+        }
+        @media (max-width: 576px) {
+            .hero-title { font-size: 2.2rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .section-title { font-size: 1.8rem; }
+            .brand-logo { height: 40px; margin-right: 10px; }
+            .hero-logo { height: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sparkles -->
+    <div class="sparkle" style="top:10%;left:5%;animation-delay:0.2s;"></div>
+    <div class="sparkle" style="top:20%;left:90%;animation-delay:1s;"></div>
+    <div class="sparkle" style="top:50%;left:15%;animation-delay:2.5s;"></div>
+    <div class="sparkle" style="top:70%;left:80%;animation-delay:1.7s;"></div>
+    <div class="sparkle" style="top:85%;left:10%;animation-delay:0.8s;"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="Images/Brand_logo.png" alt="Umes's Clinic Logo" class="brand-logo">
+                Dr. Sai Umesh
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#doctor">Doctor</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="text-center text-lg-start">
+                        <img src="Images/Brand_logo.png" alt="Umes's Clinic Logo" class="hero-logo d-lg-none">
+                        <h1 class="hero-title floating">Trusted RMP Care by Dr. Sai Umesh</h1>
+                        <p class="hero-subtitle">Your health partner in Pedda Boompalli, Kurnool District</p>
+                        <a href="#contact" class="btn btn-primary btn-lg me-3">Book Appointment</a>
+                        <a href="tel:+919000317137" class="btn btn-secondary btn-lg">Emergency Call</a>
+                    </div>
+                </div>
+                <div class="col-lg-5" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+                    <div class="glass-card p-5 text-center floating" style="animation-delay:1s;">
+                        <img src="Images/Brand_logo.png" alt="Umes's Clinic Logo" class="hero-logo d-none d-lg-inline-block mb-3">
+                        <h3 class="mb-4">Clinic Hours</h3>
+                        <div class="text-start">
+                            <p><strong>Mon–Sat:</strong> 9:00 AM – 8:00 PM</p>
+                            <p><strong>Sunday:</strong> 10:00 AM – 2:00 PM</p>
+                            <p><strong>Emergency:</strong> 24/7 Available</p>
+                        </div>
+                        <div class="mt-4">
+                            <a href="tel:+919000317137" class="btn btn-primary w-100">
+                                <i class="fas fa-phone me-2"></i> Call Now: 9000317137
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">About Umes's Clinic</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4" data-aos="fade-right" data-aos-delay="100">
+                    <div class="glass-card p-5 h-100">
+                        <h3 class="mb-4">Your Health, Our Priority</h3>
+                        <p>Umes's Clinic, led by <strong>Dr. Sai Umesh</strong>, has been serving Pedda Boompalli and nearby villages with compassionate, affordable, and expert medical care for years.</p>
+                        <p>As a dedicated Registered Medical Practitioner (RMP), Dr. Sai Umesh focuses on preventive care, accurate diagnosis, and personalized treatment plans.</p>
+                        <div class="mt-4">
+                            <a href="#contact" class="btn btn-primary">Visit Our Clinic</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="row">
+                        <div class="col-6 mb-4">
+                            <div class="glass-card text-center p-4 h-100">
+                                <i class="fas fa-user-md service-icon"></i>
+                                <h4>Experienced RMP</h4>
+                                <p>Years of trusted service</p>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="glass-card text-center p-4 h-100">
+                                <i class="fas fa-clock service-icon"></i>
+                                <h4>Flexible Hours</h4>
+                                <p>24/7 emergency support</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="glass-card text-center p-4 h-100">
+                                <i class="fas fa-pills service-icon"></i>
+                                <h4>Medicines On-Site</h4>
+                                <p>Essential drugs available</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="glass-card text-center p-4 h-100">
+                                <i class="fas fa-heart service-icon"></i>
+                                <h4>Patient-First Care</h4>
+                                <p>Compassionate attention</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Medical Services</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card h-100 text-center p-5">
+                        <i class="fas fa-stethoscope service-icon"></i>
+                        <h4>General Consultation</h4>
+                        <p>Comprehensive check-ups & preventive care.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card h-100 text-center p-5">
+                        <i class="fas fa-syringe service-icon"></i>
+                        <h4>Injections & Vaccinations</h4>
+                        <p>Safe administration for all ages.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card h-100 text-center p-5">
+                        <i class="fas fa-band-aid service-icon"></i>
+                        <h4>First Aid & Wound Care</h4>
+                        <p>Professional dressing & minor injury treatment.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card h-100 text-center p-5">
+                        <i class="fas fa-prescription service-icon"></i>
+                        <h4>Prescription Services</h4>
+                        <p>Accurate diagnosis & medication.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card h-100 text-center p-5">
+                        <i class="fas fa-heartbeat service-icon"></i>
+                        <h4>Health Monitoring</h4>
+                        <p>BP, sugar & vital checks.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card h-100 text-center p-5">
+                        <i class="fas fa-ambulance service-icon"></i>
+                        <h4>Emergency Care</h4>
+                        <p>Immediate help 24/7.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Section -->
+    <section id="doctor" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Meet Dr. Sai Umesh</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-4 mb-4" data-aos="fade-right" data-aos-delay="100">
+                    <div class="glass-card p-4 text-center">
+                        <img src="Images/doctor1.jpeg" alt="Dr. Sai Umesh" class="doctor-photo">
+                        <h3>Dr. Sai Umesh</h3>
+                        <p class="text-warning fw-bold">Registered Medical Practitioner (RMP)</p>
+                        <p>Dedicated to serving Pedda Boompalli with compassion, expertise, and 24/7 availability.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card p-4 text-center">
+                        <img src="Images/doctor4.png" alt="Clinic Interior" class="doctor-photo">
+                        <h3>Modern Clinic</h3>
+                        <p>Clean, comfortable, and fully equipped for patient care.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-left" data-aos-delay="300">
+                    <div class="glass-card p-4 text-center">
+                        <img src="Images/doctor3.jpeg" alt="Medical Equipment" class="doctor-photo">
+                        <h3>Essential Tools</h3>
+                        <p>Accurate diagnosis with reliable medical equipment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Patient Testimonials</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card review-card p-4">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"Dr. Sai Umesh saved my family during an emergency at midnight. Truly a lifesaver!"</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <i class="fas fa-user-circle fa-2x me-3"></i>
+                            <div>
+                                <h5 class="mb-0">Rajesh Kumar</h5>
+                                <small>Pedda Boompalli</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card review-card p-4">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"Best RMP in the area. Dr. Sai Umesh listens patiently and explains everything clearly."</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <i class="fas fa-user-circle fa-2x me-3"></i>
+                            <div>
+                                <h5 class="mb-0">Priya Sharma</h5>
+                                <small>Local Resident</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card review-card p-4">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"Clean clinic, affordable medicines, and Dr. Sai Umesh is always available. Highly recommended!"</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <i class="fas fa-user-circle fa-2x me-3"></i>
+                            <div>
+                                <h5 class="mb-0">Suresh Reddy</h5>
+                                <small>Family Member</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> 
+
+    <!-- Contact -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Contact Us</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4" data-aos="fade-right" data-aos-delay="100">
+                    <div class="glass-card h-100 p-5">
+                        <h3 class="mb-4">Get In Touch</h3>
+                        <div class="contact-info">
+                            <p><i class="fas fa-phone contact-icon"></i> +91 9000317137</p>
+                        </div>
+                        <div class="contact-info">
+                            <p><i class="fas fa-map-marker-alt contact-icon"></i> Pedda Boompalli, Kurnool District, AP 518313</p>
+                        </div>
+                        <div class="contact-info">
+                            <p><i class="fas fa-clock contact-icon"></i> Mon–Sat: 9AM–8PM | Sun: 10AM–2PM</p>
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-start mt-4">
+                            <a href="tel:+919000317137" class="btn btn-primary me-md-3"><i class="fas fa-phone me-2"></i> Call Now</a>
+                            <a href="https://wa.me/919000317137?text=Hi Doctor, I need an appointment" target="_blank" class="btn btn-secondary"><i class="fab fa-whatsapp me-2"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d800!2d77.297004!3d15.890160!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDUzJzI3LjYiTiA3N8KwMTcnNDkuMiJF!5e0!3m2!1sen!2sin!4v1732000000000!5m2!1sen!2sin" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <img src="Images/Brand_logo.png" alt="Umes's Clinic Logo" class="footer-logo">
+                    <h2 class="footer-brand">Dr. Sai Umesh</h2>
+                    <p>Trusted RMP Healthcare in Pedda Boompalli</p>
+                    <p class="mt-3"><small>Quality care, 24/7 availability, affordable treatment</small></p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/919000317137" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>© 2025 Dr. Sai Umesh – Umes's Clinic. All Rights Reserved.</p>
+                <p class="developer">
+                    Designed with <i class="fas fa-heart text-danger"></i> by 
+                    <a href="#" target="_blank">Ravi Mangali</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/919000317137?text=Hi Dr. Sai Umesh, I'd like to book an appointment" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Dynamic sparkles
+        function createSparkles() {
+            const container = document.body;
+            for (let i = 0; i < 10; i++) {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                s.style.top = Math.random() * 100 + '%';
+                s.style.left = Math.random() * 100 + '%';
+                s.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(s);
+            }
+        }
+        createSparkles();
+    </script>
+</body>
+</html>
